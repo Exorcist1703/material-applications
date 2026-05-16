@@ -1,0 +1,31 @@
+services:
+  frontend:
+    build: ./example-frontend
+    environment:
+      - React_APP_BACKEND_URL=http://localhost/api
+
+  backend:
+    build: ./example-backend
+    environment:
+      - REQUEST_ORIGIN=http://localhost
+      - REDIS_HOST=redis
+      - POSTGRES_HOST=database
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=vvit
+      - POSTGRES_DATABASE=postgres
+
+  redis:
+    image: redis
+
+  database:
+    image: postgres
+    environment:
+      - POSTGRES_PASSWORD=vvit
+    volumes:
+      - ./postgres_data:/var/lib/postgresql
+  nginx:
+    image: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
